@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-muted: #edf1f7;
+  --text-primary: #0e1b33;
+  --text-secondary: #4a5568;
+  --border-subtle: #dbe3ee;
+  --raja-navy: #173460;
+  --raja-navy-deep: #0e1b33;
+  --raja-orange: #f6911d;
+  --raja-orange-hover: #e07d00;
+  --raja-blue: #22b3e8;
+  --raja-purple: #8c2181;
+}
+
+.dark {
+  --bg-page: #0a1224;
+  --bg-surface: #111c34;
+  --bg-muted: #1a2947;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-subtle: #253658;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Segoe UI", "Nirmala UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.raja-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.raja-card:hover {
+  border-color: rgba(246, 145, 29, 0.7);
+  box-shadow: 0 12px 30px -12px rgba(14, 27, 51, 0.16);
+}
+
+/* Primary Orange CTA with crisp Navy text (WCAG AA compliant) */
+.btn-orange {
+  background-color: var(--raja-orange);
+  color: #0e1b33;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-orange:hover {
+  background-color: var(--raja-orange-hover);
+  transform: translateY(-1px);
+}
+
+.btn-navy {
+  background-color: var(--raja-navy);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-navy:hover {
+  background-color: #0e1b33;
+  transform: translateY(-1px);
+}
+
+.navy-grid-bg {
+  background-color: #0e1b33;
+  background-image:
+    radial-gradient(circle at 84% 18%, rgba(34, 179, 232, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(246, 145, 29, 0.16) 0%, transparent 38%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+.leaflet-container {
+  z-index: 1;
+  font-family: "Segoe UI", "Nirmala UI", sans-serif !important;
+}
